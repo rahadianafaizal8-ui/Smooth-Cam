@@ -1,15 +1,17 @@
 name: Build PSP Camera ISO
 on:
   workflow_dispatch:
-  push:
 jobs:
   build:
     runs-on: ubuntu-latest
     container: ghcr.io/pspdev/pspdev:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install ISO tool
-        run: apk add --no-cache xorriso || (apt-get update && apt-get install -y xorriso)
+      - name: Install tools
+        run: |
+          (apk add --no-cache unzip xorriso) || (apt-get update && apt-get install -y unzip xorriso)
+      - name: Extract source
+        run: unzip -o PSPCameraPro_source*.zip
       - name: Build
         working-directory: pspcam
         run: sh build.sh
